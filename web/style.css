@@ -17,21 +17,14 @@
 }
 
 html {
-  font-size: 13px; /* Scales down all rem-based font-sizes, margins, and paddings globally */
+  font-size: 17px; /* Scales down all rem-based font-sizes, margins, and paddings globally */
 }
 
 body {
   font-family: var(--font-body);
-  background-color: var(
-    --primary-color
-  ); /* Matches page background to the brochure design */
+  background-color: var(--primary-color);
   color: var(--text-color);
   line-height: 1.6;
-  overflow: hidden; /* Prevent scrolling of the body, we scroll the brochure or disable scroll */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
   margin: 0;
 }
 
@@ -60,11 +53,11 @@ ul {
 }
 
 .section {
-  padding: 1.5rem 0.5rem; /* Reduced horizontal padding further from 1.5rem */
+  padding: 5rem 1rem;
 }
 
 .section-title {
-  font-size: 18px;
+  font-size: 23px;
   margin-bottom: 1.5rem; /* Reduced from 3rem */
   text-align: center;
   position: relative;
@@ -87,7 +80,7 @@ ul {
 
 /* Hero Section */
 .hero-section {
-  height: 100%; /* Fit panel */
+  min-height: 70vh; /* Reduced from 100vh to ensure it's not too big */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -96,10 +89,21 @@ ul {
     linear-gradient(rgba(13, 27, 42, 0.7), rgba(13, 27, 42, 0.7)),
     url("https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=2070&auto=format&fit=crop");
   background-size: cover;
-  background-position: center;
+  background-position: center 30%; /* Shifted focus of the image slightly */
   position: relative;
-  border-radius: inherit;
 }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 
 .hero-content {
   z-index: 2;
@@ -110,12 +114,15 @@ ul {
   font-size: 3rem;
   margin-bottom: 1rem;
   line-height: 1.2;
+  animation: fadeInUp 1s ease-out forwards; /* Added animation */
 }
 
 .hero-subtitle {
   font-size: 1.1rem;
   margin-bottom: 2rem;
   color: var(--text-muted);
+  opacity: 0; /* Start hidden for animation */
+  animation: fadeInUp 1s ease-out 0.4s forwards; /* Delayed animation */
 }
 
 /* Oman Section */
